@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steven Putra Tjhin – Portofolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & TOKENS ─────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --bg:           #ffffff;
+      --bg-alt:       #f3f7f5;
+      --green-dark:   #0d3321;
+      --green-mid:    #1a5c3a;
+      --green-accent: #2a7a52;
+      --green-light:  #4a9a72;
+      --green-pale:   #e5efe9;
+      --text-main:    #0d3321;
+      --text-body:    #2b4938;
+      --text-muted:   #577060;
+      --border:       #d0e0d8;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-body);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 60px;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; letter-spacing: 2.5px;
+      color: var(--green-mid); text-transform: uppercase;
+    }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 13px; font-weight: 500; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green-mid); }
+
+    /* ── HERO ───────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 110px 60px 80px;
+      position: relative; overflow: hidden;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; top: 0; right: 0; bottom: 0; width: 40%;
+      background: var(--green-pale);
+      clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      max-width: 1160px; width: 100%;
+      position: relative; z-index: 1;
+    }
+    .hero-left { display: flex; gap: 32px; align-items: flex-start; }
+
+    .photo-ring {
+      flex-shrink: 0;
+      width: 148px; height: 148px;
+      border-radius: 50%; overflow: hidden;
+      border: 3px solid var(--green-mid);
+      box-shadow: 0 6px 24px rgba(14,54,33,.18);
+      margin-top: 6px;
+      background: var(--green-pale);
+    }
+    .photo-ring img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 3px;
+      color: var(--green-accent); text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4vw, 58px);
+      font-weight: 900; line-height: 1.05;
+      color: var(--green-dark); margin-bottom: 14px;
+    }
+    .hero-name span { color: var(--green-mid); }
+    .hero-sub { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+    .hero-sub a { color: var(--green-mid); text-decoration: none; }
+    .hero-ctas { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+
+    .btn-p {
+      background: var(--green-mid); color: #fff;
+      padding: 12px 26px; border-radius: 4px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none; display: inline-block;
+      transition: background .2s, transform .15s;
+    }
+    .btn-p:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .btn-o {
+      background: transparent; color: var(--green-mid);
+      padding: 11px 24px; border: 1.5px solid var(--green-mid);
+      border-radius: 4px; font-size: 14px; font-weight: 500;
+      text-decoration: none; display: inline-block;
+      transition: background .2s;
+    }
+    .btn-o:hover { background: var(--green-pale); }
+
+    .hero-cards { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+    .hcard {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 20px 24px;
+      box-shadow: 0 1px 4px rgba(14,54,33,.06);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .hcard:hover { border-color: var(--green-mid); box-shadow: 0 4px 16px rgba(27,94,59,.12); }
+    .hcard-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px; font-weight: 700; color: var(--green-mid);
+    }
+    .hcard-label { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+
+    /* ── SHARED SECTION STYLES ──────────────────────── */
+    .section { padding: 80px 60px; }
+    .section-inner { max-width: 1160px; margin: 0 auto; }
+    .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-dark { background: var(--green-dark); }
+
+    .s-eye {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 3px;
+      color: var(--green-accent); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .s-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700; line-height: 1.2;
+      color: var(--green-dark); margin-bottom: 14px;
+    }
+    .divider { width: 44px; height: 2px; background: var(--green-mid); margin-bottom: 44px; }
+
+    /* dark overrides */
+    .section-dark .s-eye  { color: var(--green-light); }
+    .section-dark .s-title { color: #fff; }
+    .section-dark .divider { background: var(--green-light); }
+
+    /* ── ABOUT ──────────────────────────────────────── */
+    .about-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr;
+      gap: 56px; align-items: start;
+    }
+    .about-text p { font-size: 14px; color: var(--text-muted); line-height: 1.85; }
+    .about-text p + p { margin-top: 16px; }
+
+    .info-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .info-item { display: flex; flex-direction: column; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+    .info-item:last-child { border-bottom: none; }
+    .info-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 1.5px;
+      color: var(--green-accent); text-transform: uppercase; margin-bottom: 3px;
+    }
+    .info-val { font-size: 13px; color: var(--text-main); font-weight: 500; }
+
+    /* ── EXPERTISE ──────────────────────────────────── */
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .exp-card {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 26px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+    }
+    .exp-card:hover { border-color: var(--green-mid); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(27,94,59,.1); }
+    .exp-icon {
+      width: 38px; height: 38px; background: var(--green-pale);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; font-size: 17px; margin-bottom: 14px;
+    }
+    .exp-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; font-weight: 700;
+      margin-bottom: 9px; color: var(--green-dark);
+    }
+    .exp-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── RESUME ─────────────────────────────────────── */
+    .res-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .res-col h3 {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 2.5px;
+      color: var(--green-accent); text-transform: uppercase;
+      margin-bottom: 28px; padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .timeline { display: flex; flex-direction: column; }
+    .titem {
+      position: relative; padding-left: 22px;
+      padding-bottom: 26px; border-left: 1.5px solid var(--border);
+    }
+    .titem:last-child { border-left-color: transparent; }
+    .titem::before {
+      content: ''; position: absolute; left: -5px; top: 6px;
+      width: 9px; height: 9px; background: var(--green-mid); border-radius: 50%;
+    }
+    .t-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--green-accent); letter-spacing: 1px; margin-bottom: 4px; }
+    .t-title { font-weight: 600; font-size: 14px; color: var(--green-dark); margin-bottom: 2px; }
+    .t-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 7px; }
+    .t-bullets { font-size: 13px; color: var(--text-muted); line-height: 1.65; list-style: none; }
+    .t-bullets li { position: relative; padding-left: 12px; margin-bottom: 4px; }
+    .t-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--green-mid); }
+
+    /* ── ORGANISASI ─────────────────────────────────── */
+    .org-list { display: flex; flex-direction: column; gap: 18px; }
+    .ocard {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 22px 26px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .ocard:hover { border-color: var(--green-mid); box-shadow: 0 4px 16px rgba(27,94,59,.1); }
+    .ocard-hd { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .ocard-title { font-weight: 600; font-size: 14px; color: var(--green-dark); }
+    .ocard-org { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .ocard-date { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--green-accent); white-space: nowrap; margin-left: 14px; padding-top: 2px; }
+    .ocard-bullets { font-size: 13px; color: var(--text-muted); line-height: 1.65; list-style: none; }
+    .ocard-bullets li { position: relative; padding-left: 12px; margin-bottom: 4px; }
+    .ocard-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--green-mid); }
+
+    /* ── SKILLS ─────────────────────────────────────── */
+    .sk-wrap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
+    .sk-group h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 2px;
+      color: var(--green-light); text-transform: uppercase; margin-bottom: 14px;
+    }
+    .sk-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sk-tag {
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.85); font-size: 13px;
+      padding: 6px 14px; border-radius: 20px; transition: background .2s;
+    }
+    .sk-tag:hover { background: rgba(255,255,255,.16); }
+
+    /* ── CONTACT ────────────────────────────────────── */
+    .contact-inner { text-align: center; }
+    .contact-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 36px; line-height: 1.7; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 680px; margin: 0 auto; }
+    .ccard {
+      background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 20px 16px;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .ccard:hover { border-color: var(--green-mid); box-shadow: 0 4px 16px rgba(27,94,59,.1); transform: translateY(-2px); }
+    .ccard-icon { width: 42px; height: 42px; background: var(--green-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .ccard-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1.5px; color: var(--green-accent); text-transform: uppercase; }
+    .ccard-val { font-size: 13px; color: var(--text-body); font-weight: 500; text-align: center; word-break: break-all; }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      text-align: center; padding: 24px 60px;
+      background: var(--green-dark);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; color: rgba(255,255,255,.35); letter-spacing: .5px;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      #hero { padding: 96px 20px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+      .hero-left { flex-direction: column; }
+      #hero::after { display: none; }
+      .section { padding: 56px 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .res-cols { grid-template-columns: 1fr; gap: 36px; }
+      .sk-wrap { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; max-width: 300px; }
+      footer { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Steven P. Tjhin</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#keahlian">Keahlian</a></li>
+      <li><a href="#pengalaman">Pengalaman</a></li>
+      <li><a href="#organisasi">Organisasi</a></li>
+      <li><a href="#kemampuan">Kemampuan</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="photo-ring">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAGQAUADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAgMBBAAFBgcI/8QAQRAAAgEDAwIDBAgDBgUFAQAAAQIAAwQRBRIhBjETQVEHImFxFCMyQoGRocFScrEVFiRDYpIlM4Ky4URTVGNz0v/EABkBAQADAQEAAAAAAAAAAAAAAAABAgQDBf/EACMRAQEAAgICAgMBAQEAAAAAAAABAhEDBCExEjIiM0FRYRT/2gAMAwEAAhEDEQA/AEKsYqyQsYqwICwwsJVhhYEBYYWEFhhYAhYYWEFhhYABYYWGFhhYCwsMLDCwwsBQWEFjAsIJAWFkhY0LJCwFbZIWNCydsBO2Ztj9szbARtmbY/bM2wEFZG2P2yCsBBWQVjysjbArlYJWWCkErAQVgFZYKwSsCuVglZYKwCsCuVgFZYKwCsCuVgFZYKwCsCsVgFZYKwGWBWKxZWWSsWVgNVYxVmKsaqwIVYarJCxirAgLDCwgsYFgCFhhYQWGFgCFhBYYWGFgAFhBYwLCCwFhYQWMCwgsBYWTtjQskLAVtk7Y3bJ2wEhZO2N2ydsBO2QVj9sjbATtkbY/bI2wEbZBWPKyCsCuVglZYKwSsCuVglZYKwSsCsVglZYKwCsCuVgFfhLBWAVgVisArLJWLKwKxWAyywVgMsCsyxZWWSsUywGhYxVmKvEaqwIVYwLJVYxVgQFhhYSrGBYAhIYWEFjAsAAkYEhBYYWAAWGFhhYQWAAWEFjAsILAWFkhY0LJ2wFBZISN2ydsBW2ZtjtszbATtmbY7bM2wEFJBWP2yNsBBSQVj9sgrArlYJWWCsErArlYBWWCsErArlYspLJWAVgVysWVlkrFlYFYrAKyyViysCsViyssssWywKzLFsssssUywGqsYqzFWNVYEKsaFmKsYqwMCxirJVYarAgLGBZIWMCwBCwwsILGBYABYYWGFEMLAWFhhYYWEFgAFkhY0LJCwF7ZO2N2yQsBO2TtjdsnbATtkbY/bI2wE7ZG2P2yCsCuVkFY8rIKwK5WAVlgrBKwK5WAVlkrAKiBWKwCsslYsrArlYsrLJX4RZWBXKxZWWSsUywK7LFsssMsWywKxEWyywwi2WAxVjVWQojVEDFWNVZirGKIGBYwLJVYxVgQFjFWSqxgWAIWMCwlWGFgCFhhYYWGFgAFhBYYWGFgLCwgsYFhBYC9snbGYmZHPw7wF7ZO2GoJGTx8JOIC9sjbG4mYgK2yNsdiRiAgrBKywVglYFcrBKywVgFYFcrAKyyVgFYFYrAKywVgMsCsViysslYsrArFYtlllli2XmBWZYpllllimWBXZYphLLCKYQGKI1RBURqiBKiNUSFEaogSqxirMURirAxVjVWYqxgWBAWMCyVWMVYEBYYWEFhgQBCwgJOJOIEYk4k4k4gRiKpgeJU/mzHEhRliAPUmUru6pWa1Kr1kQMMqzEY4ECxVrpS4OWb+Fe/zmrveqdI0tWa8rlmX/Jo++/444E8X6l6/v9UvKq29R6FqeAitgt8SRNFaaq6VlY1jz3B85Oh7bT9qmhlsVdNrovl7w4+Zmzpe0To+4qoguaylu58Ngo/Ezw+tSWuhq08nPPE1lSuykjcVxA+prYWOo0hU0+9pVlYZADAmLqUnpNtdSDPmWz12+sa9OrbX9WnUQgqyseJ6x0t7X1ufDs+pKVMqTt+mUxgD4svl8xIHf4kYlqrQXwluKDirbuAyupyCD25lfEACIJWMxIxASVgFZYIgFYFYrFlZZKxbLArssWyywyxbLArMsWyyyyxTCBWYRTLLLLFMIFdlimEsMIphAYojVEFRGqIBKI1VgqOI5RAlRGqshVjFECVWNVZCiNUQMCxgWYohgQMxJAkgSQIEYhATAIWIEYiriqaNLKoXckKqjzJj8TifaXr11oujUaNmWp1bsshqgfYUDnB8ic4gUuqOttP02o9pRQX91nDsW9xT6cd8egnnOs6vqupUi1eqadsxyKQ4UY+E030gU1JByx8z5Rbag70yKh3+gMsKrqhfao3GSLCtUwUQknyAnRdOaJTvnNa5bAzwJ6TZdIots12aQRcAU1PfE5Z8uvTRx8Hy9vHaFWrZN4VxTbHpnEVdVadR8p29DPZtQ6Ls9Q05lamErqcq4nm2rdNPauyFNrr5+spjzy+18+rZ6crU25yBiHRrlex4irpKlu+HBiN/IIPE7y7ZbjZfL2P2R9aXFpqtLpq7Jq2N4SKGTzRqYJwP9Jx28jPXaibHZT5HE+WtEvPoOsade7iPAuadQkHBADDM+rLoKa7MpyrYYH5yEK2IOIzEgiAsiQRDIkEQFFYsrHkQGWBXZYpllllimECuyxTCWGHEWywKzLFMJYYRTDiBXYRTCWGEUwgGojVEFRGqIBqOI1RBUcRqiASiNUSFEaogSqxqiQojBAwCEBMAkgQMAhATAIQECAIWJgEICBAE4X2uKP7lb8crdUxn0ByJ3mJruoNFoa/oN5plcDbXpkK38Lfdb8DiB8s1iwc57eQjNOtjdXIB5C9/jLeuabcaRf1tPu1AubchHx2Jx3HwM9D6L6QFlQp3t8nvkB9hHb0leTL4x34eP55f8bfo/pestGlWrUwFPKIR+pndXz+FTW1Ub2OMgTX3Gr3FrYsbK3QkDAye01en9RPUrkXVuEqE/azMuTfjJa6hLYmkMjB85zvUGgpd0jURQWAmwv8AXRY09zDAI4HrOfXqXWLys30e3pCiPNhKa2vuz28617p0uGwuCMzz96bW1d6VQEFT5z265ubmvff4mkmwnnaO04n2haJQoUKOo2ygZbbUx+hmjiys8Vk58JZ8o57pvSLzqTWqGl2gO6ocs+MhF82Pwn1ZTDChSR8bkpqhx24GJ5J7DOn2pWd71BVPNf8Aw1EZ+6pyx/PA/Cev4ndhBiCRGEQSIAYgkRhEEiABEEiGRIIgKYRTCWDFsIFZhFMJZYRTCBWYcRTDiWGHEUw4gVmEUwlhhFMIBKI5RAURyiAaiNUQFEcogGojVEBRHKIBAQgJAhCBIEITBCAgYBCAkAQgIGAQgJgEICBAEnEkCFiB4t1Toa1/bEpvqD/QrmklVGCEq7KmMcehGfkJ6Ha2vi224t4xA7DzlnULaseprS4NQ/RhbuvhntvzjP5ExVW3q217Tq0KvhUSfeUdj8Jw5Lu6buDGTHf+uJ6g1fqTTLI100amEap4ewHewXybiVdGF9d7rzULbwqdPDZBA3/ACd9emjtLPWpsfTcJUs7G3v7yioKmmjb3C+eOw/OUv+O8n9abqndVSxb6LXpLVIUM+NvPrNDqNTq7T08GxsKIo7tp+y7MP4u/Anf9Z24utNaifmMdxiajSb+3q6dTQ+6UG05HOZXeqn4/KStHpdDVTcN9JoB6ZGc+YPygdUae79P3iinxUoMrr/CD5/gZ1QuqStimMk+kG/CXNGupT3WolcZzniTMteVMsN+G06L0Kl070lYadSqittTe9Vezs3JI+HM3pEodPWtSz6c062rDFSnborfPE2JE1x5tmqAiCRGEQSIQAiCRDIgkQAMEiGRIIgLIgkQzBMBLDiKYSwwiWECuwimEsMIlhArsIlhLLCJYQCURyiLURyiAaiOURaiOUQGKI0DiAojBAkQxBEMQJAhASBCECRCAkAQgIEgSQJgEICBgEICYBCAga/U0+qp1PNW4Mo1/BuaHg1xlD5A4m5uaBuKBQNtJ7HE5u4YpkfeGROHL4u23rXc0XX0bSipFO0XcfMMc/wBZr9Qttf0GnQTpqwoXXiPvuGua2OPQEniFc31Wxp/SSjOF+6oyYC9V6te0QNN6drqR9qtfkUU/AE5M4zLbXq+o4jWurepa174XgUUrJUxUpVPuj4evznb9J3lpqNvVS6s6Yqo25SV7g/8Amc71FqutsQ970zamko5q0yGb8GBziVtB6motUa1tKNSnUblhUXBEi3S9njVd7qP0Gkp200D+W3iUbZGr16NJT/zKiqc+meZqPHqVa/1hyJ1fT1glf/FVN31TjZg4Gcecnj/KuPPlMMXSYgkRhEEibXlFkSCIZEEiABEEiGRBMADBIhkQTAAiAYwwDAAjiKYRxi2ECuwiWEsMIlhAQwiWEsMIlhAlY5RFLHrAYojkEWscsBiiGIIhiBIhiCIQgEIQkCEIEiGIIhiBIhASBCECQJIEwQhAwCcj1Bmwv92Pq6o3D5+c7ACaLqu1FfTqb4yUf9CJTkm8XXhyuOcaGyr/AEuqGwNi9hNld2v063akzlQw5xOMpVa+m3RqUaoK/eQmPr9dW9JCmxt/YiYvT08bs6r0itFi9K8f+UnImuubWhY1s0qY8Yjl5B6uFUAU1258yZWe5N0c7sk9zK103/q7aVCx55PrPTNGtvo2lUEP2mG9vmeZ5rYU1VgCc+s9YpAeBTx22j+k09f+1g7dviIIkEQyIJE0sQCIJhmCYAGAYwwDAAwTDMEwAMAwzBMADAYRhgGAhhEsJYYRLQK7CJaWGiGgSsesSscsByxyiJWOWA0QhBEIQCEMQRCEAhDEEQhAIQhBEMQCEIQRDECRCAkCEOBnyHcwJAnH1+r7PU+r7zpa3o+KbW2NavX3cK4IwgHn35Mua71ro+k21zTS/pVL5abeHSpHed2OM44HM8c9lldv7/31SuzPUq2blnPcncCSZXkmsLa6cU3nHZ9Q6TUZDXodx3xODqqDUIdSGB5nt1ewSumabbSR28jOE6n6Vr83VtbOag+0KfII+UwV6mNjkKaUxggTYUKhyAJQpU2yQVII4II7TZWwFMgnAlau3ViCoDucAd8zf+zHrYdT0NQsK1Tfc2VZvCY96lEk7T+Hb8p5f1d1N9D017S2f66sCpI+6POefafeXOn1kr2dzWt6y9qlFyrD8RNfXxutsHbyl1i+zzBM+W7b2pdZWTAprtapj7twi1AfzE7/AKX9u1C4qJbdSWYoE8fS7UErn/UncfhmadMb2MwTKmmaxput2q3Ol31C7pN2NJwSPmO4lsyABgmGYJgAYBhmCYAGCYRgmABgmGYBgKaJaOaJaAloho9oloGLHrELHrAcscsSscsBghiAIYgEIQgiEIBiEIIhCAYhCCJR1fWrDQrFrvULhaVMfZXuzn0UeZgbMd5qtT6p0PR2KX2pUKdUD/lKdz/kJ5J1F7RtV1dnpWbtYWZ4CUz9Yw/1N+wnGbs5PmeT8Z0mH+o29T1v2wohNHRbLJzjx7n9kH7mcNq/XOu6urJc3tQ0z9xDsX8h3/Gc25JqE94Q5EvMZELVqxZXdjz2lrpDU6Wh9aWd5ctttmLUazeisMZ/A4Mo0spRPqZUuKW5CSPLtIzx+WOlsMvjdvpkU6tA7Scr90+REx2J9Z5f7OvaH9GSlofUFdjanCWt2/JpHsFc/wAPofKeuvZsGxgEeRHnPNz4rjdPQ4+bHL24HqXQPEZr60TFUDLoPvfH5zzzUdSajRbaCCO/wnvr2ee6zxz2s6Tp+hpQvhcLSrXTkfRh3YDuw9BKY8d+Trlyz4vKLoV764arUbAzwTMS0Y/5iAeu6a671B7keGo2Us9pWUt6nE9KSSaeZld3dbi9tvCSnUDBs8HEq0aLNXBwQvnE0WYcc474m2TDIrAeUlUdr4llceNQrVKTg5D03KsPxE7vRfap1JpSLSrXS39AfcuxubHwcc/1nBB/zhE4XMnUS+iemvadoevuttck6beNwFrsPDc/6X/Y4nZsCO/n2PrPkFaxwQeQfKeuey7r28qX9p05qNQVbaqDTtar/bpsBkIT5g+XpKWIevmCYZ4JEAyoEwDDMAwBMAwzAMBbRLRzRLQEtENHtENAxY5YhY9YDlMcsSscpgNEIQRCEAxCEAQxAMQhAEMQCLBQSTgDkn0nz/1n1Gdf6gq3Ski3p/VUF9FHn8z3nq/tA1k6N0jdPTbbXuMW9P197ufwGZ8/M+fLtOmE/qKc9XDcngwg2VzKZfxASPunEeh92dEJP2iZDkqMgQxgyRjkQNTqOpXaAU6C7Vx9oDJmpo31zQuRVqF6vkVY950lS3DEmVXtcHtIsWa+rrbMCi0FVTwc8z232W+1OyeyTQNfvkpVaQAtLqs3Dr/AxPYjyJ7ieKXGmGq+4Nt9eIoaYUIKvn1yJTKbTLp9h65rNj0/otxquoVQlrRTcWBzvJ7BfUnynyR1l1VedX9QV9TuhsDe5Rog8UqY7KP6n4yxq/U+sX3T1h09d3ReysmZ6a+Zz2BPmBzj5zQ0bR67ZxhfUznjhpa52qqrmXrK2FRjvXIx3mwpWdOmmNoPxMcFCjAGJ0kUAtvSRMKomIuBgR4AIxAC4MtoVGG1mx5GEW3UWI9JNTi4I7+7mKYlQ2OxErRiHKCXtKv6mn6jbXdLPiW9VaqgeZU5mtok+FgjtxCJNPBHeNj6+tL6hqmn22o2rBqF1TFVD84wzzf2L67/AGh0zdaVUfNWxqb6YJ/y38vwOfzno5nMCYJhGCYAGCYRgmApolo5oloCWiWjmiGgQsesrrHKYFhY5ZXUxyGA8QxFqYYgGIQgCGIBiEIAks600Z3OFUEsfQDvA8a9r2sfSNettMRvctKW9xn77/8AgD855wG985l7XNVOs65f6i3/AKiszD+Xsv6ATXOecztj4iBWuffB8zmWl4lOi2ahlsMO0sDEId4KgkwhwYQg94DA4jjgiLYDtASRAZY3tE1XABEhKg9JXumcjIEfTUbTxiQQSeOIwAgEGRpKQOJDDEMjgQCeYiBKcSHwDmQDgwHOWjaSWP8Aih6FTF1F7+cy6BLLt7xIY02w3aVommeWWA5O6ErDxzjtiKdvfMgehex3VE0/ryhQqvtp31Jrf5t9pf1E+h3G1iPSfH1jd1bO6o3dBitahUWrTI8mU5E+ttO1KlrOj2WqUCDTu6K1B8CRyPzyJWh5gmEYBkCDAMIwGMBbRLRjGJYwFtENGsYloEKY5TK6mOUwHqY5TK6mOUwLCmMESpjQYBiGIsQwYBgzmvaBqx0jorUKyNtq1V8Cmfi/H9MzpBPJfbRqjZ07SkPugG4qAf7V/eTJujylCNhmO3AxApnKkSDwMTogVvU+vl+mu5smaei2y7QHzM31I0gudwzJiRLgAmQSD85mQRkSM+eJKqQeIp255klxE1WyOIqQ1KuDKzOXaGwzA24lU6HxwMQyQXA8oottbsYw1BnAHlLCSZG3IzB3cyRUwuBIGEYis5YiYahxBDgcmVqQVhj3j3EqOdxzLFdwRKbNgiQhgYrVz8IJOWkO2KnHpMB4zAcnCz372L6yb/pG50uo2amn1vc//N+R+uZ4Agz3OBPSPYvqYsuuvobNinf2z0sZ4LL7y/0MrR72YBhMCpIPlAMgQYtjDJ4imMBbGJYxjGJYwAYxLGMYxLGAKmOUyspjlMCwpjlMrqY1TAsKY5TK6mNU8QHCEIAMIGAwT549pOo/2h1tfkHKUGFBf+kc/qTPf7u6Wysbi6f7NGm1Q/gMz5Zvrhru6q3LnL1XLt8yc/vLYhSkY5gMSvft6yQeYDuVlwpzirTcest1Kn1iqDKZcN5YxH0xuq5MrsbCjVIbBMsGoFXkyicDtE1K5BAltmlt6ozx2iy/Eql/jCR93GeI2HbwYLHMXUJXzlfxSpzmNpXKbulQ4AIPrJdhv/CCCSA3qIqpUIJ+Ai0GXA+ZkqeIimrOck95LPtHeQg0lYDYxELVOeY0PmQF1FIXJlOtnMuViMCUqxgL3ZbMauMAyvmOU8CE2HIS2TNloup1NF1uw1Okffta61fmAeR+WZrqeAvMM4PB7dpCH1+1VK607ik26lWQVEPqCMiLM5n2car/AGt7PNMZm3VbVTa1Dnn3TgfpidKTKgWMSxhseIpjABjEsYbGKYwAYxLGGxiWMAVMapldDGqYFlTxGqeJXU8RqniBZUxqmVlMapgWVMYJXVo1TA5b2k6l/Z/RN4FOHuStuv8A1Hn9AZ881GOTPWvbLfODpdjginh6xY9mb7IGfXGZ5HUODyJ0x9CRmLqGEG4xAqcCAgtzLls3OZrnbmHb3Yp1Nrdj5yBuDnBMo1HzUxLjMBS3A54mtzmoZNDxyYacTFGBGKnEgA7ccysAHfA8424bBxIoZB3Yki2EIVR8Iiqu6oB5ecsbicesU5w2YSMkBMDjiUqjd8SwxwuM8yqwIkVARnzjVfA5ipMCapzKrnvLTfYlGscZggC3MsURvxKgPEt2zYOMQmrWAFg4PeECfOPt7O5u2CW1vWrt6UkLH9JCHrfsO1NfC1fRnIDMVuqY8zxtb9p6qxnjXsx6T6g0zqq11i5sntbSmjq/jHazhlxgL374PPpPYWbzlRDGKYyWMUx5gCx4imPEJjxFMeIAMYpjCYxTGACmNUyupjVMCwpjVMrqY1WgWVaMUyupjVaBYU8xqtKytGhoGXljZ6lbG2vralcUW7pVQMJxup+yTpy+O61NzYP/APTU3L/tbM7ZWjFbmNj501Poa9tb+4oWdVLpKdRkXjazYOO00V90/q9jzc6ddU1/iNM4/OfSNnaW1mHdFHiOxLVD3OTmaTqTUFpUHJIKgc5mec93pv8A/Nj8dvnGtRrA48Jwf5TJsLFbi9Wlc1fATY7lyPMKSB+JAH4zsdSu6dw7MqqB8BOe2LWuvlO+OW2bkwmKa31dkueOO0pWy5fPlLWok+GtMdl7xdsuEE6OKwBHYASAoyYNVuMCIKtb3qksUVGIgAtUAAl1VCJk94gW5IbAGflAckkYEcpIO8YyfIwWUgjHJihDnA+MrscHmWXpEcnkmV2GSYAFhiZvGJLKBAgMYgrgRa2davRrXCUmejQ2mqwHC5OBn8Zg4M9C9l2kLrum9WafUX/nWaKnwbJKn8wJWrRx+m6VY3RHi71/lM7PReidKvLhKNJXeo3bc/E4a0uGtm2uNrqdpB8jPQuitT26tasT97H5zLy3LGeG7gxxy8WNvT6N03T7jZcadT3f6xuBnpek29C10u3S3o06S7BxTQKP0ms1qqj08MoPp8Jf0iqX0qiT3AI/WV6+duV2dzCY4TUXmMUzSWaKYzW89DGLZpLNFMYEMYljxCZopjAFjFMYTGKYwFqY1TK6mNUwLCmNUyspjVMCypjVaVlaMVoFlWjFaVg0arQLAaGWwrH4SuGmV6my2qt6KYqZN3SoEapQGDzicZ1Xpd1dUyq1AFnX0qpCgA+U1es1l8Bsiedjl5e1cbp4nqVjdWKuai5T1ETYV7RdJqA0ib17jd4h7CmFxgfNjn8Jv+oq6/R6qjznNUaarQHwE3cV3Hmc/i6ULly9RvnLNvTwg+UWwTxtx7R4uqYAAnZnM+yCYhiTmMNdGGM942nTpkfazAVQpAe80q315x4dPvH3VdUQojDMr2dJNxqPgnygPpVStugI5xzmC9ww7Q6rAtx2lZiNwzAipXqE4zB8uZg99yR2mGAliZi95LTF7wIdsMBPYvYXTx/bdbz+pX/uM8bce9metew+/Sneatp7Eb6qJVX47SQf6iVqf44XrO0Sz671m2pDbTW6YqPTPP7zZ9LqwvbfDEe+Jrer6wuuvNaqjkG7cflx+03nSqj6fb57bxM3N6betPL1rWEKW685OBNhob50mmPQkTVas+9AM84l7QX/AOG4zyrkTj1r+Tv3Z+DalotmmM0Uzczc8pjNxFsZjNFs0CGMUxksYtmgCximMJmimMBatGqZWUxqtAsK0arSsrRqtAsq0YrSsrRgaBZDRgaVg0YrQLKtEX9TFmw/iIEkNK2pP/h0HkW5/KU5LrG104ZvkkIFXCGabVnL0SMy61TCmaLVq+KZweZ5uPt7mU8PO+oqhUMM+eJpqtXw7YAdzLXUFUtcbc8ZmvuGwqr54np8U8PH57+Sqrtg9zmPoUyy5IjaNLgcSwq4nVnKW2BgV28FNqnky0zBFMokNVqZPaApKLVDkk8yxVAt6GR9qMyEA8pSuKpqtiA+nk0lJ7kQHXJAhLkU1Hwg5JPMAsbEi5hbJwZB5kJgWHnBA5hnkQM4MlLGUnmdJ7PdU/srrjTKzNhKlTwH+T8f1xOdDZGJFN2oXFOqhIZGDAjyIOZWpjaa3n+92rZ/+XU/7jN/oD+Hc0SOMMJoNcrJX6qv7imMLWq+KB/MAf3m40pirIR3BEy8/pt63t61cPvpKT6S70++Lesuez5/Saui/iWdNj/DLuhMA1wPkZn611m0d3zxN4Wi2aQWiy09F46WaLZpBaLZoGM0WzSGaLZoGMYpjJYxTNAWrcRitK6tGK0CyrRitKytGq0CwGjFaVw0YrQLAaMDSsGjA0CwGlLVHwlPnzMsBpS1Ftxpj4EzlzfSu/W/bGvqPmkTOd1V8U2Jm9qnCFZzuskeEfLM8/H29nP0851aoat78MyuV31c+k6DStNS9u9XuXUOljY1KoB7bzwv7maVF5B88T1OOfi8Tmu8qNFwIYOJB92QTx8Z0cgVTniAMKsxsmKc+7AXVqE8SKVEseZgXcZcpoFGT5CAsjwnBIyAPKILnk7cc8R7OHO4dotu/MBPOZmTiGVBgsMQsHEELmFIHDQQI9094Tc8wTy0kcriRUxdu6bpd29RwR4tBKgz5jGP2m601veWV9bolNO6cuP/AHbAr/tqMJZ0ak1e5pU1HJMy83ps698vULV/8DTOe6y/ojfX1v5Zr1pGnbIvkBLmjHFer/LMvX/ZGrt/qreFvjFlpBaLLT0njJLRZaYWiy0DGaLZpjNFloEM0WzTGaLZoClaNVpWVoxWgWVaMVpWVowNAsq0YGlYNGBoFgNGBpWDRgaBYDStdnNRP5TGBomu2aqfymcub6V3637YoXCcZnKa4cU3OTmdnXUGkeJxvUQCUH+UwYe3sZ/Vr+nqQodCdU6iR71YCip+Ax//AFOQXGZ1le4+h+yelRHD3t434gNn9hOPpk9zPUw+rxM/OVE594CQxmNy0Eky6iC2AYg5c8CNwTkRqUdvMGw0aBAy3EVeV9q7F7mOq19qnE1wPi1gWhMWEXZSUE895B54jHHAiW92EsbiBmZk5mbYEAySZmJOJASeDDSDUHvDEhTzItJ7dbr6hujOk7geSVqR/wB2ZtugrUXGpb2GRTTM1OoutX2baLggmje1UPwyMzpfZiVNxdg9/DBEydj6tvV+ztblBs47YgaMMPcN8gId83B8oOk8Uah9XnDrTebR3brjbMtFlpBaLLT0XjiLRZaCWgFoEs0WzSC0WzQJZopmmM0WzQFBo1WlYNGK0CyrQw0rq0NWgWQ0YGlYNDDQLIb4ww0rhoYaBYDQW5qA+ggBoSnLE+gnHn+laOt+2ArEmmZxHVFQLQqYPYTtbmptpGec9XVSabruxu4mLj85PV5LrFS6kqeBovT2nD/LtTXcfFzxNAg4Et6xfrqeq1LhBimqJSpj0VVAH7ysowJ6kjxcgMTu4mZBmP8Abgk4kq+zAVHlzBeqQvJgg95XrMWIUQnRVRi7SUQKQcRi0wO8bsyvBkpLdjgYMW3vCOJFPap84pyNxAkAe0g8mGBIIhAJJ4mH4TMwlDAERGCG5lhiCIlvtSFv+Ngt7/wKrZM3BuUrKPQ4IP7TuvZvVCahVB+9SxPNfT5z0DoM7NWpDP2lImXsfVq6t/J6JdncpkaaSts38xk3I908QLE4t8f6jOHV+7t3f1rhaAWgloBaeg8oRaLLQS0AtAktALQS0BmgSzRTNMZostAUrRitKytGBoFkNDDSuGhhoFkNDDSuGhhoFgNDDSuGhhoFgNGU3GWBPPErBoGH8V6g+zgCcef6NPV/YO9b3Tz2nmvVVVfGUvkpnkes9BrFnU5/OcJ1dRRqRKjJB7zHw/Z6PNfwcpTAGcDA8o8RNMYAjuT2nqPHpdQ+/wBpEJx7/wCEWzhYP4h22iKXOcmZkscmGBgQkOSTGBtoggc5MVUqZ90SQbnxFJEDbtWEo2UwILHiBBOBBJzJJgHvIGecnOT2kDmZzG0wXZYplOcxo7TCOOZVYhftYncdG1lo6rbO3acQe/E63pkn6RbkHsZw5/q79fxk9KvL9EVuc88RtjV32it6kzR3ALnGOZd0upURWpOMDus4dfUydu3LcG1LQC0EtALTc8wRaAWgloBaBJaAzQS0AtAktFlpBaLZoH//2Q==" alt="Steven Putra Tjhin" />
+        </div>
+        <div>
+          <div class="eyebrow">Mahasiswa &amp; Analis Pasar Modal</div>
+          <h1 class="hero-name">Steven<br /><span>Putra Tjhin</span></h1>
+          <p class="hero-sub">✉️ <a href="mailto:stevenputratjhin@gmail.com">stevenputratjhin@gmail.com</a></p>
+          <p class="hero-sub">📱 +(62) 8296455137 &nbsp;·&nbsp; 📅 28 Mei 2005</p>
+          <div class="hero-ctas">
+            <a href="#pengalaman" class="btn-p">Lihat Pengalaman</a>
+            <a href="#kontak" class="btn-o">Hubungi Saya</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <div class="hcard">
+          <div class="hcard-num">2</div>
+          <div class="hcard-label">Pengalaman kerja di bidang<br />teknis dan riset keuangan</div>
+        </div>
+        <div class="hcard">
+          <div class="hcard-num">4</div>
+          <div class="hcard-label">Kegiatan organisasi &amp;<br />kepanitiaan pasar modal</div>
+        </div>
+        <div class="hcard">
+          <div class="hcard-num">1</div>
+          <div class="hcard-label">Pengalaman magang<br />di industri keuangan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="section-inner">
+      <div class="s-eye">About</div>
+      <h2 class="s-title">About Me</h2>
+      <div class="divider"></div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Saya adalah mahasiswa Sarjana Manajemen di Universitas Kristen Krida Wacana (UKRIDA) Jakarta, lahir pada 28 Mei 2005. Dengan latar belakang yang kuat di bidang pasar modal dan riset keuangan, saya aktif mengembangkan diri melalui pengalaman organisasi dan magang profesional.</p>
+          <p>Saat ini saya menjalani program magang di MNC Sekuritas sebagai analis Market Research, di mana saya terlibat langsung dalam penyusunan laporan kinerja emiten dan analisis fundamental. Selain itu, saya juga aktif sebagai Sekretaris KSPM UKRIDA dan telah memimpin berbagai kegiatan pasar modal berskala nasional.</p>
+          <p>Saya memiliki minat besar terhadap dunia investasi, analisis saham, dan edukasi keuangan. Saya percaya bahwa literasi keuangan adalah kunci untuk generasi yang lebih cerdas dalam mengelola aset dan masa depan.</p>
+        </div>
+        <div class="info-card">
+          <div class="info-item">
+            <span class="info-label">Nama Lengkap</span>
+            <span class="info-val">Steven Putra Tjhin</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Tanggal Lahir</span>
+            <span class="info-val">28 Mei 2005</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Pendidikan</span>
+            <span class="info-val">S1 Manajemen – UKRIDA</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Status</span>
+            <span class="info-val">Mahasiswa Aktif &amp; Intern MNC Sekuritas</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Fokus</span>
+            <span class="info-val">Pasar Modal &amp; Riset Keuangan</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Email</span>
+            <span class="info-val">stevenputratjhin@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEAHLIAN -->
+  <section id="keahlian" class="section section-alt">
+    <div class="section-inner">
+      <div class="s-eye">Area Fokus</div>
+      <h2 class="s-title">Keahlian Utama</h2>
+      <div class="divider"></div>
+      <div class="exp-grid">
+        <div class="exp-card">
+          <div class="exp-icon">📊</div>
+          <h3>Market Research</h3>
+          <p>Menyusun laporan kinerja keuangan emiten, analisis fundamental berbasis laporan keuangan, dan memberikan insight mengenai performa saham serta tren industri.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">📈</div>
+          <h3>Analisis Teknikal</h3>
+          <p>Menganalisis pergerakan saham secara konsisten menggunakan pendekatan analisis teknikal sebagai dasar diskusi internal dan strategi investasi.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">🤝</div>
+          <h3>Kepemimpinan</h3>
+          <p>Berpengalaman sebagai ketua pelaksana berbagai kegiatan pasar modal berskala nasional, mengelola tim, dan memastikan keberhasilan acara.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">🗣️</div>
+          <h3>Public Speaking</h3>
+          <p>Aktif sebagai juri dalam kompetisi pasar modal dan melaksanakan kegiatan sosialisasi literasi keuangan kepada audiens eksternal.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">💼</div>
+          <h3>MS. Office</h3>
+          <p>Mahir dalam pembuatan laporan, presentasi, dan pengolahan data menggunakan Microsoft Office suite untuk mendukung berbagai kebutuhan profesional.</p>
+        </div>
+        <div class="exp-card">
+          <div class="exp-icon">⏱️</div>
+          <h3>Time Management</h3>
+          <p>Mampu mengelola waktu secara efektif dalam menjalankan peran ganda sebagai mahasiswa aktif sekaligus peserta organisasi dan kegiatan eksternal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENGALAMAN & PENDIDIKAN -->
+  <section id="pengalaman" class="section">
+    <div class="section-inner">
+      <div class="s-eye">Riwayat</div>
+      <h2 class="s-title">Pengalaman &amp; Pendidikan</h2>
+      <div class="divider"></div>
+      <div class="res-cols">
+        <div class="res-col">
+          <h3>Pengalaman Kerja</h3>
+          <div class="timeline">
+            <div class="titem">
+              <div class="t-date">SEP 2025 – SELESAI</div>
+              <div class="t-title">MNC Sekuritas Intern – Market Research</div>
+              <div class="t-sub">Jakarta, Indonesia</div>
+              <ul class="t-bullets">
+                <li>Membuat laporan kinerja keuangan beberapa emiten secara terstruktur sebagai dasar evaluasi kinerja perusahaan.</li>
+                <li>Menyusun analisis fundamental berdasarkan laporan keuangan dan data historis perusahaan.</li>
+                <li>Menyediakan insight awal mengenai performa saham dan tren industri.</li>
+              </ul>
+            </div>
+            <div class="titem">
+              <div class="t-date">JUNI – AGUSTUS 2023</div>
+              <div class="t-title">Teknisi Ponsel</div>
+              <div class="t-sub">Pengalaman Kerja Part-time</div>
+              <ul class="t-bullets">
+                <li>Berinteraksi langsung dengan pelanggan untuk memberikan konsultasi teknis dan menangani kerusakan.</li>
+                <li>Merekomendasikan solusi perbaikan yang paling efektif dan efisien.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="res-col">
+          <h3>Pendidikan</h3>
+          <div class="timeline">
+            <div class="titem">
+              <div class="t-date">2023 – SELESAI</div>
+              <div class="t-title">Universitas Kristen Krida Wacana (UKRIDA)</div>
+              <div class="t-sub">Sarjana Manajemen</div>
+            </div>
+            <div class="titem">
+              <div class="t-date">2020 – 2023</div>
+              <div class="t-title">SMA Kristen Immanuel</div>
+              <div class="t-sub">Sekolah Menengah Atas</div>
+              <ul class="t-bullets">
+                <li>Ikut serta dalam KSB (Kompetisi Siswa Braindicator) dalam Pelajaran Geografi.</li>
+              </ul>
+            </div>
+            <div class="titem">
+              <div class="t-date">2017 – 2020</div>
+              <div class="t-title">SMA Kristen Immanuel</div>
+              <div class="t-sub">Sekolah Menengah Pertama</div>
+            </div>
+            <div class="titem">
+              <div class="t-date">2011 – 2017</div>
+              <div class="t-title">SD Kasih Bangsa &amp; Kristen Immanuel</div>
+              <div class="t-sub">Sekolah Dasar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANISASI -->
+  <section id="organisasi" class="section section-alt">
+    <div class="section-inner">
+      <div class="s-eye">Keterlibatan</div>
+      <h2 class="s-title">Pengalaman Organisasi</h2>
+      <div class="divider"></div>
+      <div class="org-list">
+
+        <div class="ocard">
+          <div class="ocard-hd">
+            <div>
+              <div class="ocard-title">Sekretaris – KSPM (Kelompok Studi Pasar Modal)</div>
+              <div class="ocard-org">Universitas Kristen Krida Wacana (UKRIDA)</div>
+            </div>
+            <div class="ocard-date">MAR 2025 – SELESAI</div>
+          </div>
+          <ul class="ocard-bullets">
+            <li>Mengelola seluruh aspek korespondensi, penjadwalan, dan dokumentasi rapat.</li>
+            <li>Menjaga integritas catatan organisasi dan menjadi pusat komunikasi bagi seluruh anggota.</li>
+            <li>Membangun kemitraan strategis dengan PT MNC Sekuritas untuk program edukasi pasar modal 2025.</li>
+            <li>Menganalisis pergerakan saham secara konsisten menggunakan pendekatan analisis teknikal.</li>
+            <li>Melaksanakan sosialisasi untuk meningkatkan literasi keuangan kepada audiens eksternal.</li>
+          </ul>
+        </div>
+
+        <div class="ocard">
+          <div class="ocard-hd">
+            <div>
+              <div class="ocard-title">Panitia – Kompetisi Pasar Modal UNVEST 2025</div>
+              <div class="ocard-org">KSPM UKRIDA</div>
+            </div>
+            <div class="ocard-date">2025</div>
+          </div>
+          <ul class="ocard-bullets">
+            <li>Menjalin komunikasi dan koordinasi terkait kegiatan UNVEST agar kerja sama berjalan lancar.</li>
+            <li>Mengawasi dan memastikan seluruh rangkaian kegiatan berjalan sesuai rencana.</li>
+            <li>Memberikan penilaian dalam sesi perlombaan sebagai Juri.</li>
+          </ul>
+        </div>
+
+        <div class="ocard">
+          <div class="ocard-hd">
+            <div>
+              <div class="ocard-title">Ketua Pelaksana – Roadshow Asean Investment Challenge 2025</div>
+              <div class="ocard-org">CGS International</div>
+            </div>
+            <div class="ocard-date">2025</div>
+          </div>
+          <ul class="ocard-bullets">
+            <li>Mengelola seluruh proses kegiatan dari awal hingga akhir agar berjalan lancar sesuai tujuan.</li>
+            <li>Menyusun dan menetapkan struktur kepanitiaan sesuai kebutuhan acara.</li>
+            <li>Mengarahkan setiap divisi dan memastikan koordinasi antar tim yang solid.</li>
+            <li>Menjamin seluruh rangkaian kegiatan berjalan sesuai rencana yang telah ditetapkan.</li>
+          </ul>
+        </div>
+
+        <div class="ocard">
+          <div class="ocard-hd">
+            <div>
+              <div class="ocard-title">Ketua Pelaksana – Sekolah Pasar Modal: Generasi Cerdas Investasi 2025</div>
+              <div class="ocard-org">KSPM UKRIDA</div>
+            </div>
+            <div class="ocard-date">NOV 2025</div>
+          </div>
+          <ul class="ocard-bullets">
+            <li>Mengelola rangkaian kegiatan dari perencanaan hingga pelaksanaan sesuai tujuan.</li>
+            <li>Menyusun struktur kepanitiaan dan membagi tugas kepada setiap divisi.</li>
+            <li>Memastikan kegiatan terlaksana sesuai rencana, timeline, dan standar yang ditetapkan.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KEMAMPUAN -->
+  <section id="kemampuan" class="section section-dark">
+    <div class="section-inner">
+      <div class="s-eye">Skills</div>
+      <h2 class="s-title">Kemampuan Ahli</h2>
+      <div class="divider"></div>
+      <div class="sk-wrap">
+        <div class="sk-group">
+          <h4>Keterampilan Profesional</h4>
+          <div class="sk-tags">
+            <span class="sk-tag">Market Research</span>
+            <span class="sk-tag">Analisis Fundamental</span>
+            <span class="sk-tag">Analisis Teknikal</span>
+            <span class="sk-tag">Laporan Keuangan</span>
+            <span class="sk-tag">Riset Investasi</span>
+          </div>
+        </div>
+        <div class="sk-group">
+          <h4>Soft Skills</h4>
+          <div class="sk-tags">
+            <span class="sk-tag">Kepemimpinan</span>
+            <span class="sk-tag">Public Speaking</span>
+            <span class="sk-tag">Kerja Tim</span>
+            <span class="sk-tag">Time Management</span>
+            <span class="sk-tag">Koordinasi Tim</span>
+          </div>
+        </div>
+        <div class="sk-group">
+          <h4>Tools</h4>
+          <div class="sk-tags">
+            <span class="sk-tag">MS. Office</span>
+            <span class="sk-tag">Microsoft Excel</span>
+            <span class="sk-tag">Microsoft Word</span>
+            <span class="sk-tag">PowerPoint</span>
+          </div>
+        </div>
+        <div class="sk-group">
+          <h4>Domain</h4>
+          <div class="sk-tags">
+            <span class="sk-tag">Pasar Modal</span>
+            <span class="sk-tag">Manajemen Event</span>
+            <span class="sk-tag">Edukasi Keuangan</span>
+            <span class="sk-tag">Manajemen Organisasi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="section">
+    <div class="section-inner contact-inner">
+      <div class="s-eye" style="text-align:center">Get In Touch</div>
+      <h2 class="s-title" style="text-align:center">Hubungi Saya</h2>
+      <div class="divider" style="margin:0 auto 32px"></div>
+      <p class="contact-sub">Tertarik berkolaborasi atau ingin berdiskusi lebih lanjut?<br />Jangan ragu untuk menghubungi saya.</p>
+      <div class="contact-grid">
+        <a href="mailto:stevenputratjhin@gmail.com" class="ccard">
+          <div class="ccard-icon">✉️</div>
+          <div class="ccard-label">Email</div>
+          <div class="ccard-val">stevenputratjhin@gmail.com</div>
+        </a>
+        <a href="tel:+628296455137" class="ccard">
+          <div class="ccard-icon">📱</div>
+          <div class="ccard-label">Telepon / WhatsApp</div>
+          <div class="ccard-val">+(62) 8296455137</div>
+        </a>
+        <div class="ccard">
+          <div class="ccard-icon">📅</div>
+          <div class="ccard-label">Tanggal Lahir</div>
+          <div class="ccard-val">28 Mei 2005</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Steven Putra Tjhin · Mahasiswa Manajemen · UKRIDA Jakarta
+  </footer>
+
+</body>
+</html>
